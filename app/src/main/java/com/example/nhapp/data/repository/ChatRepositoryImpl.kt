@@ -6,7 +6,7 @@ import com.example.nhapp.domain.model.Chat
 import com.example.nhapp.domain.model.Message
 import com.example.nhapp.domain.repository.ChatRepository
 import io.github.jan.supabase.SupabaseClient
-import io.github.jan.supabase.gotrue.auth
+import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.realtime.PostgresAction
 import io.github.jan.supabase.realtime.createChannel

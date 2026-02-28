@@ -3,8 +3,8 @@ package com.example.nhapp.data.repository
 import com.example.nhapp.data.local.UserPreferencesRepository
 import com.example.nhapp.domain.repository.AuthRepository
 import io.github.jan.supabase.SupabaseClient
-import io.github.jan.supabase.gotrue.auth
-import io.github.jan.supabase.gotrue.providers.builtin.OTP
+import io.github.jan.supabase.auth.auth
+import io.github.jan.supabase.auth.providers.builtin.OTP
 import io.github.jan.supabase.postgrest.postgrest
 import javax.inject.Inject
 
@@ -27,7 +27,7 @@ class AuthRepositoryImpl @Inject constructor(
     override suspend fun verifyOtp(email: String, otp: String): Result<Unit> {
         return try {
             supabase.auth.verifyEmailOtp(
-                type = io.github.jan.supabase.gotrue.OtpType.Email.MAGIC_LINK,
+                type = io.github.jan.supabase.auth.OtpType.Email.MAGIC_LINK,
                 email = email,
                 token = otp
             )
